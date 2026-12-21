@@ -140,6 +140,11 @@ GMVector is not made, endorsed by or connected with ThorVG, LottieFiles, Airbnb,
 
 The pictures and animations are our own (`tools/make_samples.py`). The font is Noto Sans, SIL Open Font License 1.1.
 
+## Support
+
+GMVector is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 [LICENSE](LICENSE): free, also in games that you sell, with the line "Uses GMVector by Kaguva Games" in the credits.
