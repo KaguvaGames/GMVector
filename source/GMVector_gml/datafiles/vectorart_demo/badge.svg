@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 240" width="320" height="240">
+  <style>.ring{fill:none;stroke:#7a4b00;stroke-width:6} .leaf{fill:#3f9c4f}</style>
+  <defs>
+    <clipPath id="half"><rect x="0" y="0" width="320" height="120"/></clipPath>
+    <path id="ray" d="M160 120L150 20H170z"/>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="90" y1="50" x2="230" y2="190"><stop offset="0" stop-color="#fff0a0"/><stop offset="0.5" stop-color="#ffc83c"/><stop offset="1" stop-color="#c07800"/></linearGradient>
+  </defs>
+  <rect id="card" x="6" y="6" width="308" height="228" rx="26" ry="26" fill="#25406e"/>
+  <g id="rays" fill="#ffffff" fill-opacity="0.14">
+    <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(45 160 120)"/><use xlink:href="#ray" transform="rotate(90 160 120)"/>
+    <use xlink:href="#ray" transform="rotate(135 160 120)"/><use xlink:href="#ray" transform="rotate(180 160 120)"/><use xlink:href="#ray" transform="rotate(225 160 120)"/>
+    <use xlink:href="#ray" transform="rotate(270 160 120)"/><use xlink:href="#ray" transform="rotate(315 160 120)"/>
+  </g>
+  <g id="medal">
+    <circle cx="160" cy="120" r="72" fill="url(#gold)"/>
+    <circle class="ring" cx="160" cy="120" r="60" stroke-dasharray="4 8"/>
+    <polygon id="star" points="160,66 175,103 215,106 184,131 194,170 160,149 126,170 136,131 105,106 145,103" fill="#fff" stroke="#7a4b00" stroke-width="5" stroke-linejoin="round"/>
+    <circle id="gleam" cx="160" cy="120" r="72" fill="#fff" opacity="0.25" clip-path="url(#half)"/>
+  </g>
+  <g id="leaves">
+    <path class="leaf" d="M70 180q-30-60 6-118q18 58-6 118z"/><path class="leaf" d="M250 180q30-60-6-118q-18 58 6 118z"/>
+    <path class="leaf" d="M84 200q-52-26-56-84q46 26 56 84z" fill-rule="evenodd"/><path class="leaf" d="M236 200q52-26 56-84q-46 26-56 84z"/>
+  </g>
+  <g id="lines" stroke="#ffd257" stroke-width="4" stroke-linecap="square" fill="none"><polyline points="110,214 125,206 140,214 155,206 170,214 185,206 200,214"/><line x1="96" y1="22" x2="224" y2="22"/></g>
+</svg>

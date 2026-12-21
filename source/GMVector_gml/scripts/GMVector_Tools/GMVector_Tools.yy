@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMVector_Tools",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMVector_Tools",
+  "parent":{"name":"Scripts","path":"folders/Demo/Scripts.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

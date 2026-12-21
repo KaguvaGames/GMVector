@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#dfe7f5"/><stop offset="1" stop-color="#9fb0d0"/></linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="0.4" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4010" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glass" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#c8f4ff"/><stop offset="1" stop-color="#2070c0"/></radialGradient>
+    <radialGradient id="space" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#4a3fa0"/><stop offset="1" stop-color="#171040"/></radialGradient>
+  </defs>
+  <circle id="sky" cx="200" cy="200" r="190" fill="url(#space)"/>
+  <g id="stars" fill="#ffffff">
+    <circle cx="80" cy="120" r="4"/><circle cx="120" cy="70" r="3"/><circle cx="310" cy="90" r="5"/><circle cx="340" cy="190" r="3"/>
+    <circle cx="70" cy="240" r="3"/><circle cx="300" cy="300" r="4"/><circle cx="110" cy="310" r="5"/>
+    <path d="M330 130l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M60 180l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  </g>
+  <path id="orbit" d="M40 260C120 340 300 330 365 210" fill="none" stroke="#8f86e0" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/>
+  <g id="rocket" transform="rotate(35 200 200)">
+    <path id="flame" d="M176 292C170 330 188 350 200 384 212 350 230 330 224 292z" fill="url(#fire)"/>
+    <path id="fin_left" d="M158 226L118 290 122 306 168 284z" fill="#e8425a" stroke="#8c1f36" stroke-width="4" stroke-linejoin="round"/>
+    <path id="fin_right" d="M242 226L282 290 278 306 232 284z" fill="#e8425a" stroke="#8c1f36" stroke-width="4" stroke-linejoin="round"/>
+    <path id="body" d="M200 56C250 100 262 190 236 294H164C138 190 150 100 200 56z" fill="url(#hull)" stroke="#3a4668" stroke-width="5"/>
+    <path id="nose" d="M200 56C222 75 237 104 244 138H156C163 104 178 75 200 56z" fill="#e8425a" stroke="#8c1f36" stroke-width="4"/>
+    <circle id="window" cx="200" cy="184" r="27" fill="url(#glass)" stroke="#3a4668" stroke-width="8"/>
+    <path id="shine" d="M182 178a20 20 0 0 1 16-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect id="band" x="161" y="250" width="78" height="14" fill="#e8425a"/>
+  </g>
+</svg>

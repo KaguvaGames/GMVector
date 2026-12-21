@@ -1,0 +1,231 @@
+[gml_api]
+module GMVector;
+
+// GMVector: SVG pictures, Lottie animations and drawings of your own, sharp at every size, with ThorVG.
+//
+// Games use the functions of the script GMVector_Tools: vectorart_load, vectorart_draw, vectorart_create... They work with a
+// struct for each picture. The functions with __ in front are the ones behind them.
+
+[global, bind = typed_gml]
+enum VectorArtError : int32
+{
+    Ok = 0,
+    InvalidHandle = -1,    // no such art (any more)
+    InvalidArgument = -2,
+    InvalidFile = -3,      // no SVG or Lottie, or a damaged one
+    TooBig = -4,
+    OutOfMemory = -5,
+    NotSupported = -6,
+    NotFound = -7,         // no such element, slot, marker, theme or font
+    NothingDrawn = -8,     // the element isn't there in this frame
+    Internal = -9
+}
+
+[global, bind = typed_gml]
+enum VectorArtKind : int32
+{
+    Svg = 0,
+    Lottie = 1,
+    Drawing = 2            // made with vectorart_create
+}
+
+// The ends of a line
+[global, bind = typed_gml]
+enum VectorArtCap : int32
+{
+    Butt = 0,
+    Round = 1,
+    Square = 2
+}
+
+// The corners of a line
+[global, bind = typed_gml]
+enum VectorArtJoin : int32
+{
+    Miter = 0,
+    Round = 1,
+    Bevel = 2
+}
+
+// What a gradient does beyond its ends
+[global, bind = typed_gml]
+enum VectorArtSpread : int32
+{
+    Pad = 0,               // the last colour goes on
+    Reflect = 1,
+    Repeat = 2
+}
+
+// How an element masks another one
+[global, bind = typed_gml]
+enum VectorArtMask : int32
+{
+    None = 0,
+    Alpha = 1,             // shown where the mask is
+    InvAlpha = 2,          // shown where the mask isn't
+    Luma = 3,              // shown where the mask is bright
+    InvLuma = 4
+}
+
+[global, bind = typed_gml]
+enum VectorArtBlend : int32
+{
+    Normal = 0,
+    Multiply = 1,
+    Screen = 2,
+    Overlay = 3,
+    Darken = 4,
+    Lighten = 5,
+    ColourDodge = 6,
+    ColourBurn = 7,
+    HardLight = 8,
+    SoftLight = 9,
+    Difference = 10,
+    Exclusion = 11,
+    Hue = 12,
+    Saturation = 13,
+    Colour = 14,
+    Luminosity = 15,
+    Add = 16
+}
+
+// What a text does at the edge of its box
+[global, bind = typed_gml]
+enum VectorArtWrap : int32
+{
+    None = 0,
+    Character = 1,
+    Word = 2,
+    Smart = 3,             // words, and characters when a word doesn't fit
+    Ellipsis = 4           // cut with ...
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// General
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function vectorart_get_version() : string;
+
+[global, bind = typed_gml]
+function vectorart_library_version() : string;
+
+[global, bind = typed_gml]
+function vectorart_is_ready() : bool;
+
+[global, bind = typed_gml]
+function vectorart_last_error_code() : int32;
+
+[global, bind = typed_gml]
+function vectorart_last_error() : string;
+
+[global, bind = typed_gml]
+function vectorart_get_count() : int32;
+
+[global, bind = typed_gml]
+function vectorart_font_remove(name : string) : int32;
+
+[global, finish_fn, bind = typed_gml]
+function vectorart_shutdown() : unit;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Behind GMVector_Tools
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function __vectorart_load([type_hint = buffer] buffer : gmval, offset : real, bytes : real, animation : string, expressions : bool) : real;
+
+[global, bind = typed_gml]
+function __vectorart_load_async([type_hint = buffer] buffer : gmval, offset : real, bytes : real, animation : string, expressions : bool, callback : func) : real;
+
+[global, bind = typed_gml]
+function __vectorart_create(width : real, height : real) : real;
+
+[global, bind = typed_gml]
+function __vectorart_error(code : real, text : string) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_free(art : real) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_info(art : real, what : real, index : real) : real;
+
+[global, bind = typed_gml]
+function __vectorart_name(art : real, what : real, index : real) : string;
+
+[global, bind = typed_gml]
+function __vectorart_find(art : real, what : real, name : string) : int32;
+
+// The picture for the screen: ask, look whether it is done, take it, read it
+[global, bind = typed_gml]
+function __vectorart_request(art : real, width : real, height : real, frame : real, wait : bool) : real;
+
+[global, bind = typed_gml]
+function __vectorart_done(art : real) : real;
+
+[global, bind = typed_gml]
+function __vectorart_take(art : real) : real;
+
+[global, bind = typed_gml]
+function __vectorart_taken_read(art : real, [type_hint = buffer] destination : gmval) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_taken_alpha(art : real, x : real, y : real) : real;
+
+// A picture for a sprite or a buffer
+[global, bind = typed_gml]
+function __vectorart_render(art : real, width : real, height : real, frame : real, premultiplied : bool, [type_hint = buffer] destination : gmval, offset : real) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_element_set(art : real, element : real, [type_hint = `real[]`] values : gmval) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_element_hit(art : real, element : real, x : real, y : real, visible_only : bool) : int32;
+
+[global, bind = typed_gml, type_hint = `real[]`]
+function __vectorart_element_bounds(art : real, element : real) : gmval;
+
+[global, bind = typed_gml]
+function __vectorart_recolour(art : real, [type_hint = `real[]`] colours : gmval) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_slot_set(art : real, name : string, kind : real, [type_hint = `real[]`] values : gmval, text : string) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_slots(art : real, what : real, text : string) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_add_shape(art : real, parent : real, [type_hint = `real[]`] path : gmval, svg_path : string, [type_hint = `real[]`] style : gmval) : real;
+
+[global, bind = typed_gml]
+function __vectorart_change_shape(art : real, element : real, what : real, [type_hint = `real[]`] path : gmval, svg_path : string, [type_hint = `real[]`] style : gmval) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_add_group(art : real, parent : real) : real;
+
+[global, bind = typed_gml]
+function __vectorart_add_text(art : real, parent : real, text : string, font : string, [type_hint = `real[]`] look : gmval, [type_hint = `real[]`] style : gmval) : real;
+
+[global, bind = typed_gml]
+function __vectorart_change_text(art : real, element : real, text : string) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_add_picture(art : real, parent : real, [type_hint = buffer] buffer : gmval, offset : real, bytes : real, [type_hint = `real[]`] box : gmval) : real;
+
+[global, bind = typed_gml]
+function __vectorart_clip(art : real, element : real, what : real, [type_hint = `real[]`] path : gmval, svg_path : string, even_odd : bool) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_mask(art : real, element : real, by : real, method : real) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_blend(art : real, element : real, mode : real) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_effect(art : real, element : real, effect : real, [type_hint = `real[]`] values : gmval) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_remove(art : real, element : real) : int32;
+
+[global, bind = typed_gml]
+function __vectorart_font_add(name : string, [type_hint = buffer] buffer : gmval, offset : real, bytes : real) : int32;

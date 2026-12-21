@@ -1,0 +1,10 @@
+# build trees
+**/source/out/
+**/source/build/
+output/
+# binaries built by CMake into the extension folder
+source/GMVector_gml/extensions/GMVector/*.pdb
+source/GMVector_gml/extensions/GMVector/*.lib
+source/GMVector_gml/extensions/GMVector/*.exp
+.DS_Store
+_work/

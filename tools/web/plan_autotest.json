@@ -1,0 +1,86 @@
+{
+ "timeout": 1500000,
+ "steps": [
+  {
+   "until": "Entering main loop",
+   "timeout": 120000
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "until": "shot tests ",
+   "timeout": 600000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "tests"
+  },
+  {
+   "until": "shot sharp ",
+   "timeout": 60000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "sharp"
+  },
+  {
+   "until": "shot lottie ",
+   "timeout": 60000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "lottie"
+  },
+  {
+   "until": "shot touch ",
+   "timeout": 60000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "touch"
+  },
+  {
+   "until": "shot shapes ",
+   "timeout": 60000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "shapes"
+  },
+  {
+   "until": "shot menu ",
+   "timeout": 60000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "menu"
+  },
+  {
+   "until": "shot speed ",
+   "timeout": 600000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "speed"
+  },
+  {
+   "until": "RESULT=",
+   "timeout": 60000
+  }
+ ]
+}
