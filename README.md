@@ -25,6 +25,20 @@ vectorart_free(coin);
 
 [The guide](docs/GUIDE.md) explains every function. [Notes for developers](docs/HANDOFF.md) say how it is built and tested.
 
+## When to use it
+
+**A good choice for:**
+
+- Menus, logos, maps and gauges that must be sharp on every screen size.
+- SVG and Lottie files that are loaded while the game runs, also from players or your server.
+- Pictures whose colours, texts or parts change during play, or that react to a touch on one part.
+
+**Better with something else:**
+
+- Enemies, particles, tiles and icons in one size: normal sprites are faster (under 1 µs to draw, against 8 µs on our Windows PC).
+- An SVG picture that never changes: GameMaker can import many SVG files itself when the game is built.
+- Text in Arabic or Hindi: the letters don't join correctly here, but GMHarfBuzz does it right.
+
 ## When a normal sprite is better
 
 A picture is made by the processor and copied to the graphics card. A sprite is there already. So:
