@@ -36,7 +36,7 @@ out = ('The work of others inside GMVector. Give this text with your game: these
 for name, url, what, text in PARTS:
     text = text.replace('any sourcedistribution', 'any source\ndistribution')
     out += '=' * 100 + f'\n{name}   {url}\n{what}\n' + '-' * 100 + '\n' + '\n'.join(x.rstrip() for x in text.strip().split('\n')) + '\n\n'
-out += '=' * 100 + '\nOnly in the demo: the font Noto Sans, copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic),\nSIL Open Font License 1.1 (https://openfontlicense.org)\n'
+out += '=' * 100 + '\nOnly in the demo: the font Noto Sans, copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic),\nSIL Open Font License 1.1 (https://openfontlicense.org, text in tools/assets/OFL.txt of the repository)\n'
 for p in (ROOT / 'LICENSE-THIRD-PARTY.txt', E / 'LICENSE-THIRD-PARTY.txt'):
     p.write_text(out, encoding='utf-8', newline='\n')
 print(len(out), 'characters')
