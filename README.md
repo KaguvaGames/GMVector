@@ -160,11 +160,11 @@ The pictures and animations are our own (`tools/make_samples.py`). The font is N
 
 ## Support
 
-GMVector is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMVector is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-[LICENSE](LICENSE): free, also in games that you sell, with the line "Uses GMVector by Kaguva Games" in the credits.
+[LICENSE](LICENSE): free, also in games that you sell, with the line "Uses GMVector by Kaguva" in the credits.
 
 Inside are, with [their licences](LICENSE-THIRD-PARTY.txt): ThorVG and RapidJSON (MIT), parts of FreeType (FreeType licence), JerryScript (Apache 2.0), LodePNG (zlib), libwebp (BSD), jpgd (public domain).
