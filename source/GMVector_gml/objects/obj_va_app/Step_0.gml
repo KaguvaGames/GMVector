@@ -13,8 +13,9 @@ if (!fonts)
 {
     fonts = true;
     vectorart_font_add("NotoSans", "vectorart_demo/notosans.ttf");
+    if (!autotest) open_page("zoom");       // the demo starts with it
 }
-if (page != undefined) page.step(min(delta_time / 1000000, 0.1));
+if (page != undefined) page.step(film >= 0 ? 1 / 30 : min(delta_time / 1000000, 0.1));
 if (!autotest)
 {
     if (page != undefined && keyboard_check_pressed(vk_escape)) open_page("menu");
@@ -38,6 +39,7 @@ if ((_name == "tests" && !global.va_state.done) || (_name != "tests" && _name !=
     exit;
 }
 if (_name == "speed" && frames == 1) speed_log = page.log;
+if (_name == "zoom" && frames == 1) page.way = 0.47;
 if (frames == 10) shot = _name;
 if (frames < (os_browser == browser_not_a_browser ? 13 : 60)) exit; // in a browser the picture is taken from outside, a little later
 frames = 0;

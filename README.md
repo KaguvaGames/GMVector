@@ -2,6 +2,8 @@
 
 SVG pictures, Lottie animations and shapes of your own for GameMaker, sharp at every size, with [ThorVG](https://www.thorvg.org). Every function starts with `vectorart_`.
 
+![A picture inside a picture inside a picture, still sharp 2,247 times closer](docs/pictures/zoom.jpg)
+
 - **SVG and Lottie while the game runs:** `.svg`, `.json` and `.lottie`, from Included Files, downloads, buffers or strings.
 - **Play Lottie:** speed, backwards, once, over and over, there and back, parts with a name, any single frame.
 - **Change them:** colours, lines, alpha, position and angle of each named part, team colours, Lottie slots, themes and texts.
@@ -147,7 +149,7 @@ GMVector is not made, endorsed by or connected with ThorVG, LottieFiles, Airbnb,
 
 ## Demo
 
-[source/GMVector_gml/GMVector.yyp](source/GMVector_gml/GMVector.yyp)
+[source/GMVector_gml/GMVector.yyp](source/GMVector_gml/GMVector.yyp) starts with an endless zoom: four SVG pictures inside each other, drawn again in every frame.
 
 | | |
 |---|---|

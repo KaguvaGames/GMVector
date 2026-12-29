@@ -17,8 +17,15 @@ for (var _i = 0; _i <= parameter_count(); _i++)
     if (string_pos("autotest", parameter_string(_i)) > 0) autotest = true;
     if (string_pos("speed", parameter_string(_i)) > 0) speed = true;
 }
+// GMVECTOR_SHOW=1: writes the film of the endless zoom, 30 pictures a second, to the folder show in the save folder
+film = _desktop && environment_get_variable("GMVECTOR_SHOW") != "" ? 0 : -1;
+if (film == 0)
+{
+    if (directory_exists("show")) directory_destroy("show");
+    directory_create("show");
+}
 if (speed) autotest = true;
-order = speed ? ["speed"] : ["tests", "sharp", "lottie", "touch", "shapes", "menu", "speed"];
+order = speed ? ["speed"] : ["tests", "zoom", "sharp", "lottie", "touch", "shapes", "menu", "speed"];
 speed_log = [];
 turn = -1;
 frames = 0;
@@ -30,6 +37,7 @@ open_page = function(_name)
     page = undefined;
     switch (_name)
     {
+        case "zoom": page = new DemoZoomPage(); break;
         case "sharp": page = new DemoSharpPage(); break;
         case "lottie": page = new DemoLottiePage(); break;
         case "touch": page = new DemoTouchPage(autotest); break;

@@ -10,7 +10,7 @@ from demo_templates import *
 EV = {"Create_0": (0, 0), "Step_0": (0, 3), "Draw_0": (0, 8), "Draw_64": (64, 8), "Draw_75": (75, 8), "CleanUp_0": (0, 12)}
 d = os.path.join(G, 'objects', 'obj_va_app')
 write(os.path.join(d, 'obj_va_app.yy'), object_yy('obj_va_app', [EV[f[:-4]] for f in sorted(os.listdir(d)) if f.endswith('.gml')], None))
-SCRIPTS = ["scr_va_demo", "scr_va_pages", "scr_va_tests"]
+SCRIPTS = ["scr_va_demo", "scr_va_pages", "scr_va_zoom", "scr_va_tests"]
 for s in SCRIPTS + ['GMVector_Tools']:
     write(os.path.join(G, 'scripts', s, s + '.yy'), script_yy(s))
 write(os.path.join(G, 'rooms', 'rm_va_demo', 'rm_va_demo.yy'), room_yy('rm_va_demo', ['obj_va_app']))
