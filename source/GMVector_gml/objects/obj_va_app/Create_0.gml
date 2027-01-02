@@ -18,14 +18,18 @@ for (var _i = 0; _i <= parameter_count(); _i++)
     if (string_pos("speed", parameter_string(_i)) > 0) speed = true;
 }
 // GMVECTOR_SHOW=1: writes the film of the endless zoom, 30 pictures a second, to the folder show in the save folder
-film = _desktop && environment_get_variable("GMVECTOR_SHOW") != "" ? 0 : -1;
+var _show = _desktop ? environment_get_variable("GMVECTOR_SHOW") : "";
+film = _show == "1" ? 0 : -1;
+// GMVECTOR_SHOW=<clip>: one of the clips of DemoReel
+reel = _show != "" && _show != "1" ? new DemoReel(_show) : undefined;
+sharp = reel != undefined ? 1.5 : 1;     // pixels of the picture for each of the 1280 x 720 units
 if (film == 0)
 {
     if (directory_exists("show")) directory_destroy("show");
     directory_create("show");
 }
 if (speed) autotest = true;
-order = speed ? ["speed"] : ["tests", "zoom", "sharp", "lottie", "touch", "shapes", "menu", "speed"];
+order = speed ? ["speed"] : ["tests", "zoom", "sharp", "pencils", "hours", "crowd", "lottie", "touch", "shapes", "menu", "speed"];
 speed_log = [];
 turn = -1;
 frames = 0;
@@ -38,6 +42,9 @@ open_page = function(_name)
     switch (_name)
     {
         case "zoom": page = new DemoZoomPage(); break;
+        case "pencils": page = new DemoPenPage(autotest); break;
+        case "hours": page = new DemoHoursPage(); break;
+        case "crowd": page = new DemoCrowdPage(false); break;
         case "sharp": page = new DemoSharpPage(); break;
         case "lottie": page = new DemoLottiePage(); break;
         case "touch": page = new DemoTouchPage(autotest); break;

@@ -16,12 +16,15 @@ function DemoZoomPage() constructor
     for (var _i = 0; _i < 4; _i++)
     {
         var _a = vectorart_load($"vectorart_demo/zoom_{names[_i]}.svg");
+        _a.resolution = obj_va_app.sharp;
         _a.background = false;          // both posters must be of the same moment
         array_push(arts, _a);
     }
     way = 0;                            // 1 is one poster further. It only grows, or shrinks with the mouse wheel
     time = 0;
     running = true;
+    pace = 5.5;                         // seconds for a poster
+    beside = false;                     // true: the left half is GMVector's, the right half a sprite of 1280 x 720
     ms = 0;
 
     /// Slow where a new poster is just open, fast between two. _t in posters
@@ -32,9 +35,10 @@ function DemoZoomPage() constructor
         time += _seconds;
         done = time > 0.6;
         if (keyboard_check_pressed(vk_space)) running = !running;
+        if (keyboard_check_pressed(ord("B"))) beside = !beside;
         var _wheel = mouse_wheel_up() - mouse_wheel_down();
         if (_wheel != 0) { way += _wheel * 0.03; running = false; }
-        if (running) way += _seconds / 5.5;
+        if (running) way += _seconds / pace;
         if (way < 0) way += 4;
     };
 
@@ -77,38 +81,64 @@ function DemoZoomPage() constructor
 
     static draw = function()
     {
+        // beside: both halves have the same point in their middle
+        var _left = beside ? DEMO_W / 4 - ZOOM_X : 0;
         var _e = ease(way), _n = floor(_e), _zoom = power(ZOOM_STEP, _e - _n), _out = ((_n mod 4) + 4) mod 4, _in = (_out + 1) mod 4;
         live(_out);
         live(_in);
         // the poster we are in: the picture stays 1280 x 720, what is in it grows
         vectorart_element_transform(arts[_out], "all", 0, 0, 0, _zoom, _zoom, ZOOM_X, ZOOM_Y);
-        vectorart_draw(arts[_out], 0, 0, DEMO_W, DEMO_H);
+        vectorart_draw(arts[_out], _left, 0, DEMO_W, DEMO_H);
         ms = lerp(ms, vectorart_get_milliseconds(arts[_out]), 0.05);
         // the next one in its hole
         var _w = max(1, DEMO_W * _zoom / ZOOM_STEP), _h = _w * DEMO_H / DEMO_W, _part = _zoom / ZOOM_STEP;
         var _x = ZOOM_X * (1 - _part), _y = ZOOM_Y * (1 - _part);
         vectorart_element_transform(arts[_in], "all", 0, 0);
-        vectorart_draw(arts[_in], _x, _y, _w, _h);
+        vectorart_draw(arts[_in], _x + _left, _y, _w, _h);
         // and the one in that, as soon as it is a few pixels wide
         if (_w > DEMO_W * 0.12)
         {
             var _third = (_in + 1) mod 4, _tiny = 1 / ZOOM_STEP;
             live(_third);
             vectorart_element_transform(arts[_third], "all", 0, 0);
-            vectorart_draw(arts[_third], _x + _w * ZOOM_X * (1 - _tiny) / DEMO_W, _y + _h * ZOOM_Y * (1 - _tiny) / DEMO_H, _w * _tiny, _h * _tiny);
+            vectorart_draw(arts[_third], _left + _x + _w * ZOOM_X * (1 - _tiny) / DEMO_W, _y + _h * ZOOM_Y * (1 - _tiny) / DEMO_H, _w * _tiny, _h * _tiny);
         }
 
         // the same place in an ordinary picture of 1280 x 720
         if (sprites[_out] < 0)
         {
-            var _s = surface_create(DEMO_W, DEMO_H), _tiny = 1 / ZOOM_STEP;
+            var _s = surface_create(DEMO_W, DEMO_H), _tiny = 1 / ZOOM_STEP, _m = matrix_get(matrix_world), _r = arts[_out].resolution;
+            matrix_set(matrix_world, matrix_build_identity());
             surface_set_target(_s);
+            arts[_out].resolution = 1;
+            arts[_in].resolution = 1;
             vectorart_element_transform(arts[_out], "all", 0, 0);
             vectorart_draw(arts[_out], 0, 0, DEMO_W, DEMO_H);
             vectorart_draw(arts[_in], ZOOM_X * (1 - _tiny), ZOOM_Y * (1 - _tiny), DEMO_W * _tiny, DEMO_H * _tiny);
             surface_reset_target();
             sprites[_out] = sprite_create_from_surface(_s, 0, 0, DEMO_W, DEMO_H, false, false, 0, 0);
             surface_free(_s);
+            arts[_out].resolution = _r;
+            arts[_in].resolution = _r;
+            matrix_set(matrix_world, _m);
+            // and once more, in the size of the screen
+            draw();
+            return;
+        }
+        if (beside)
+        {
+            gpu_push_state();
+            gpu_set_tex_filter(true);
+            draw_sprite_part_ext(sprites[_out], 0, ZOOM_X - DEMO_W / 4 / _zoom, ZOOM_Y - ZOOM_Y / _zoom, DEMO_W / 2 / _zoom, DEMO_H / _zoom, DEMO_W / 2, 0, _zoom, _zoom, c_white, 1);
+            gpu_pop_state();
+            draw_rectangle_color(DEMO_W / 2 - 2, 0, DEMO_W / 2 + 1, DEMO_H, c_white, c_white, c_white, c_white, false);
+        }
+        if (obj_va_app.reel != undefined) return;
+        if (beside)
+        {
+            demo_text(DEMO_W / 4, DEMO_H - 60, "GMVector", c_white, 30, fa_center);
+            demo_text(DEMO_W * 3 / 4, DEMO_H - 60, "A sprite of 1280 x 720", c_white, 30, fa_center);
+            return;
         }
         var _bw = 288, _bh = 162, _bx = 28, _by = DEMO_H - _bh - 28, _show = clamp((_zoom - 1.6) / 1.5, 0, 1) * clamp((ZOOM_STEP - _zoom) / 9, 0, 1);
         if (_show > 0)

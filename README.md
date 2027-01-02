@@ -27,6 +27,8 @@ vectorart_free(coin);
 
 [The guide](docs/GUIDE.md) explains every function. [Notes for developers](docs/HANDOFF.md) say how it is built and tested.
 
+The demo also has pages that only show what is possible: pencils that draw a room before colour flows over it, one SVG file by day, at night and in winter, and a crowd of Lottie files. In the endless zoom, B shows a sprite beside it. `GMVECTOR_SHOW` set to `dive`, `beside`, `pencils`, `hours`, `faces`, `coins` or `deeper` writes that scene as raw pictures (1920x1080, 60 for each second) to the folder `vectorart_clip` of the save folder.
+
 ## When to use it
 
 **A good choice for:**
@@ -83,10 +85,10 @@ The demo tests itself: every function, wrong arguments, damaged files, changes i
 
 | | Result | On |
 |---|---|---|
-| Windows x64 | 374 checks passed, 0 failed | Windows 10 PC |
+| Windows x64 | 374 checks passed, 0 failed | Windows 10 PC; again on a Windows 11 laptop on 2 January 2027 |
 | macOS | 374 passed, 0 failed | Mac mini M1 |
-| Linux x64 | 374 passed, 0 failed | Ubuntu 24.04, virtual machine |
-| HTML5 | 374 passed, 0 failed | Edge without a window |
+| Linux x64 | 374 passed, 0 failed | Ubuntu 24.04, virtual machine; again on 2 January 2027 |
+| HTML5 | 374 passed, 0 failed | Edge without a window; again on 2 January 2027 |
 | Android arm64 | 374 passed, 0 failed | emulator with Android 15, on the Mac |
 | iOS | 374 passed, 0 failed | simulator |
 | iOS, real phone | 374 passed, 0 failed | iPhone 13 |

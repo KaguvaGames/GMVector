@@ -13,7 +13,13 @@ if (!fonts)
 {
     fonts = true;
     vectorart_font_add("NotoSans", "vectorart_demo/notosans.ttf");
-    if (!autotest) open_page("zoom");       // the demo starts with it
+    if (reel != undefined) page = reel.open();
+    else if (!autotest) open_page("zoom");       // the demo starts with it
+}
+if (reel != undefined)
+{
+    page.step(1 / 60);
+    exit;
 }
 if (page != undefined) page.step(film >= 0 ? 1 / 30 : min(delta_time / 1000000, 0.1));
 if (!autotest)
